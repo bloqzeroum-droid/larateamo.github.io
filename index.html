@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma Mensagem Especial</title>
+    <style>
+        /* CSS Base do Código Anterior */
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            color: #333;
+            margin: 0;
+            text-align: center;
+            overflow: hidden; /* Para que a animação não saia da tela */
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23f44336" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, auto; /* Cursor de coração */
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1; /* Garante que o container esteja acima das partículas */
+        }
+        h1 {
+            color: #e91e63; /* Cor rosa forte */
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            animation: pulse 2s infinite; /* Animação de pulsar */
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .heart {
+            color: #f44336; /* Cor vermelha */
+            font-size: 2em;
+            animation: beat 1s infinite alternate; /* Animação de bater */
+        }
+        .code-style {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #e0e0e0;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            display: inline-block;
+        }
+        .special-message {
+            font-size: 1.5em;
+            color: #2196f3; /* Azul vibrante */
+            font-weight: bold;
+            margin-top: 30px;
+            text-shadow: 0 0 5px rgba(33, 150, 243, 0.7); /* Brilho inicial */
+            animation: text-glow 2s infinite alternate; /* Animação de brilho */
+        }
+
+        /* Animações Existentes */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes beat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+        /* Animação para o brilho do texto */
+        @keyframes text-glow {
+            0% { text-shadow: 0 0 5px rgba(33, 150, 243, 0.7); }
+            100% { text-shadow: 0 0 15px rgba(33, 150, 243, 1), 0 0 20px rgba(33, 150, 243, 0.8); }
+        }
+
+        /* Efeito de chuva de corações (ajustado para mais densidade) */
+        .falling-hearts {
+            position: fixed; /* Fixado para cobrir toda a tela */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0; /* Fica por trás do container */
+        }
+        .falling-hearts span {
+            position: absolute;
+            color: #f44336;
+            font-size: 20px;
+            opacity: 0;
+            animation: fall linear infinite;
+        }
+        /* Posicionamento e animação dos spans (aumentando a quantidade) */
+        .falling-hearts span:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 7s; font-size: 25px;}
+        .falling-hearts span:nth-child(2) { left: 80%; animation-delay: 2s; animation-duration: 5s; font-size: 22px;}
+        .falling-hearts span:nth-child(3) { left: 30%; animation-delay: 1s; animation-duration: 6s; font-size: 28px;}
+        .falling-hearts span:nth-child(4) { left: 50%; animation-delay: 3s; animation-duration: 8s; font-size: 20px;}
+        .falling-hearts span:nth-child(5) { left: 65%; animation-delay: 0.5s; animation-duration: 7s; font-size: 23px;}
+        .falling-hearts span:nth-child(6) { left: 90%; animation-delay: 2.5s; animation-duration: 6s; font-size: 26px;}
+        .falling-hearts span:nth-child(7) { left: 5%; animation-delay: 4s; animation-duration: 9s; font-size: 21px;}
+        .falling-hearts span:nth-child(8) { left: 70%; animation-delay: 1.5s; animation-duration: 5s; font-size: 24px;}
+        .falling-hearts span:nth-child(9) { left: 20%; animation-delay: 3.5s; animation-duration: 7.5s; font-size: 19px;}
+        .falling-hearts span:nth-child(10) { left: 45%; animation-delay: 0.8s; animation-duration: 6.5s; font-size: 27px;}
+        .falling-hearts span:nth-child(11) { left: 55%; animation-delay: 4.2s; animation-duration: 8.2s; font-size: 22px;}
+        .falling-hearts span:nth-child(12) { left: 75%; animation-delay: 1.2s; animation-duration: 5.2s; font-size: 20px;}
+        /* Você pode adicionar mais spans para mais corações */
+
+
+        @keyframes fall {
+            0% { transform: translateY(-100%) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Novo CSS para o botão */
+        .action-button {
+            background-color: #ff3b30; /* Vermelho vibrante */
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(255, 59, 48, 0.4);
+        }
+        .action-button:hover {
+            background-color: #d12f27;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 59, 48, 0.6);
+        }
+
+        /* CSS para as partículas de brilho (estrelas) */
+        .sparkle {
+            position: fixed; /* Para que as estrelas sigam o cursor */
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fadeOutAndShrink 1s forwards;
+            z-index: 9999;
+        }
+        @keyframes fadeOutAndShrink {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="falling-hearts">
+        <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+        <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    </div>
+
+    <div class="container">
+        <h1>Oi, larinha, meu amor.</h1>
+        <p>
+            Eu sei que você não é programadora, mas pensei em usar o que eu faço
+            para te mandar uma mensagem. <br>
+            Às vezes, criar coisas na web parece mágica, não é?
+        </p>
+        <p class="heart">❤️</p>
+        <p>
+            E pensando em mágica, lembrei de nós. <br>
+            Queria te dizer que a gente, <span class="code-style">juntos</span>,
+            tem uma sintaxe especial que funciona perfeitamente. <br>
+            Nossa história tem um <span class="code-style">algoritmo</span> único.
+        </p>
+        <p class="special-message">
+            Você é o meu código favorito. 😉
+        </p>
+        <a href="wa.me/+5582999332287" target="_blank" class="action-button">Quero te dar (clique)</a>
+    </div>
+
+    <script>
+        // Script para criar as partículas de brilho (sparkles) ao mover o mouse
+        document.addEventListener('mousemove', function(e) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            const size = Math.random() * 5 + 3; // Tamanho entre 3px e 8px
+            sparkle.style.width = `${size}px`;
+            sparkle.style.height = `${size}px`;
+            sparkle.style.left = `${e.clientX - size / 2}px`;
+            sparkle.style.top = `${e.clientY - size / 2}px`;
+            document.body.appendChild(sparkle);
+
+            // Remover a partícula após a animação
+            sparkle.addEventListener('animationend', () => {
+                sparkle.remove();
+            });
+        });
+
+        // Script para o botão "Voltar para Nós?" (opcional, para uma ação extra)
+        document.querySelector('.action-button').addEventListener('click', function() {
+            // Ao clicar, podemos adicionar mais corações caindo rapidamente, por exemplo
+            for (let i = 0; i < 20; i++) { // Cria 20 corações extras
+                const extraHeart = document.createElement('span');
+                extraHeart.innerHTML = '❤️';
+                extraHeart.style.left = `${Math.random() * 100}%`;
+                extraHeart.style.fontSize = `${Math.random() * 20 + 15}px`; // Tamanho variado
+                extraHeart.style.animationDelay = `${Math.random() * 0.5}s`; // Delay curto
+                extraHeart.style.animationDuration = `${Math.random() * 2 + 3}s`; // Duração rápida
+                document.querySelector('.falling-hearts').appendChild(extraHeart);
+
+                extraHeart.addEventListener('animationend', () => {
+                    extraHeart.remove();
+                });
+            }
+        });
+
+        // Adicionando um pequeno atraso para a animação do coração no título começar um pouco depois da página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            const heading = document.querySelector('h1');
+            heading.style.animation = 'none'; // Desabilita a animação inicial
+            setTimeout(() => {
+                heading.style.animation = 'pulse 2s infinite'; // Habilita após 500ms
+            }, 500);
+        });
+    </script>
+</body>
+</html>
